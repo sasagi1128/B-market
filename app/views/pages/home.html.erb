@@ -1,0 +1,50 @@
+<div class="min-h-screen flex items-center justify-center bg-white px-6">
+  <div class="w-full max-w-4xl text-center space-y-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-5xl font-extrabold text-gray-900 mb-3">β Market</h1>
+      <p class="text-gray-600 text-lg">
+        Discover and support new ideas from early-stage entrepreneurs.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Sign Up Card -->
+      <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 flex flex-col items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">New here?</h2>
+          <p class="text-gray-600 mb-6">Create an account to support or sell prototypes.</p>
+        </div>
+        <%= link_to "Sign Up", new_user_registration_path,
+              class: "w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg shadow-md transition-all duration-200" %>
+      </div>
+
+      <!-- Log In Card -->
+      <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 flex flex-col items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">Already a member?</h2>
+          <p class="text-gray-600 mb-6">Log in to continue discovering and supporting.</p>
+        </div>
+        <%= link_to "Log In", new_user_session_path,
+              class: "w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg shadow-md transition-all duration-200" %>
+      </div>
+
+      <!-- Guest Card -->
+      <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 flex flex-col items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">Just looking?</h2>
+          <p class="text-gray-600 mb-6">Browse as a guest. Sign up later to post or buy.</p>
+        </div>
+        <%= link_to "Continue as Guest", explore_path,
+              class: "w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg shadow-md transition-all duration-200" %>
+      </div>
+    </div>
+
+    <p class="mt-8 text-sm text-gray-400">
+      Empowering future entrepreneurs — one idea at a time.
+    </p>
+  </div>
+</div>
+

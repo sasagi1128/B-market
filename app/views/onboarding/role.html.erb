@@ -1,0 +1,11 @@
+<h2 class="text-2xl font-bold mb-4">Choose your role</h2>
+<div class="space-x-3">
+  <%= button_to "I’m a Supporter (Buyer)",
+        onboarding_role_update_path(role: :supporter),
+        method: :patch, class: "btn btn-outline" %>
+
+  <%= button_to "I’m an Entrepreneur (Seller)",
+        onboarding_role_update_path(role: :entrepreneur),
+        method: :patch, class: "btn btn-primary" %>
+</div>
+<p class="mt-4 text-sm text-gray-500">You can change this later in settings.</p>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>β Market</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <!-- Tailwind CSS -->
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+
+    <!-- App styles and JS -->
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+  </head>
+
+  <!-- 背景は完全な白に統一。上の詰まり感を少し解消するため pt-2 を追加 -->
+  <body class="min-h-screen bg-white text-gray-900 flex flex-col pt-2">
+    <!-- ✅ Navbar（下線=ボーダーは削除 / 影だけ残す / 上下余白は少し広め） -->
+    <header class="bg-white shadow-sm">
+      <div class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center gap-2 font-extrabold text-xl tracking-tight">
+          <span class="text-blue-600 text-2xl">β</span>
+          <span>Market</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex items-center gap-4 text-sm font-medium text-gray-600">
+          <%= link_to "Home", root_path, class: "hover:text-blue-600 transition-colors" %>
+
+          <% if user_signed_in? %>
+            <%= link_to "Logout", destroy_user_session_path,
+                data: { turbo_method: :delete },
+                class: "hover:text-blue-600 transition-colors" %>
+          <% else %>
+            <!-- Homeの隣に重ならないようにグループ化 -->
+            <span class="flex items-center gap-3">
+              <%= link_to "Log In", new_user_session_path, class: "hover:text-blue-600 transition-colors" %>
+              <%= link_to "Sign Up", new_user_registration_path,
+                  class: "bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md transition" %>
+            </span>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ✅ Flash Messages -->
+    <div class="max-w-4xl mx-auto px-4 mt-4 space-y-2">
+      <% if notice.present? %>
+        <div class="rounded-lg bg-green-50 text-green-800 px-4 py-3 border border-green-200">
+          <%= notice %>
+        </div>
+      <% end %>
+      <% if alert.present? %>
+        <div class="rounded-lg bg-red-50 text-red-800 px-4 py-3 border border-red-200">
+          <%= alert %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- ✅ Main Content -->
+    <main class="flex-grow max-w-6xl mx-auto px-6 py-10">
+      <%= yield %>
+    </main>
+
+    <!-- ✅ Footer -->
+    <footer class="bg-white text-center text-sm text-gray-500 py-6">
+      <p>© <%= Time.current.year %> β Market — Empowering entrepreneurs, one idea at a time.</p>
+    </footer>
+  </body>
+</html>
